@@ -1,0 +1,9 @@
+[build]
+  publish = "."
+
+# The app lives in a single file that isn't named index.html,
+# so serve it at the site root.
+[[redirects]]
+  from = "/"
+  to = "/Dew-Drop-Educational-System.html"
+  status = 200
