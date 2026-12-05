@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dew Drop Educational System</title>
+<link rel="icon" type="image/png" href="/assets/dewdrop-logo.png">
 <style>
 /* ============ TOKENS ============ */
 :root{
@@ -75,6 +76,10 @@ h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em}
   width:46px;height:46px;border-radius:14px;background:linear-gradient(150deg,#12a39c,#0a5f5a);
   display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(18,163,156,.9);
 }
+.logo{flex:none;width:46px;height:46px;border-radius:50%;background:#e8aec0 url(/assets/dewdrop-logo.png) no-repeat;background-size:113.5% auto;background-position:50% 46.9%;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.logo-lg{width:132px;height:132px;margin:0 auto 18px;box-shadow:0 18px 40px -22px rgba(15,39,48,.7)}
+.login-card .center{text-align:center}
+.side-head .brandmark .logo{width:38px;height:38px}
 .brandmark h1{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.01em;line-height:1.15}
 .brandmark span{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#8fb3b6;margin-top:3px;font-family:var(--sans)}
 .login-copy h2{font-family:var(--serif);font-size:44px;line-height:1.12;font-weight:500;letter-spacing:-.01em;max-width:15ch}
@@ -489,7 +494,7 @@ const ROLES = {
   parent:{label:'Parent', short:'Guardian'}
 };
 const USERS = [
-  {id:'U1', name:'Mrs. Saima Farooq', role:'admin', user:'admin', pass:'admin123', email:'principal@dewdrop.edu.pk', phone:'0300-1122334'},
+  {id:'U1', name:'Umair Abid', role:'admin', user:'dewdropsms', pass:'ddes', email:'principal@dewdrop.edu.pk', phone:'0300-1122334'},
   {id:'U2', name:'Mr. Imran Qureshi', role:'accountant', user:'accounts', pass:'accounts123', email:'accounts@dewdrop.edu.pk', phone:'0301-4455667'},
   {id:'U3', name:'Ms. Hina Aslam', role:'teacher', user:'teacher', pass:'teacher123', email:'h.aslam@dewdrop.edu.pk', phone:'0302-7788990', staffId:'T03'},
   {id:'U4', name:'Ahmed Raza', role:'student', user:'student', pass:'student123', email:'ahmed.raza@dewdrop.edu.pk', phone:'0303-1213141', studentId:'ST0007'},
@@ -498,7 +503,7 @@ const USERS = [
 
 /* ---------- staff ---------- */
 const STAFF_SEED = [
-  ['Mrs. Saima Farooq','Principal','Administration','M.Ed',14,180000],
+  ['Umair Abid','Principal','Administration','M.Ed',14,180000],
   ['Mr. Imran Qureshi','Accounts Manager','Administration','MBA (Finance)',8,95000],
   ['Mrs. Farah Nadeem','Vice Principal','Administration','M.A English',11,120000],
   ['Ms. Hina Aslam','Senior Teacher','Science','M.Sc Physics',9,62000],
@@ -789,9 +794,9 @@ const gradeOf = pct => GRADES.find(g=>pct>=g.min)||GRADES[GRADES.length-1];
 
 /* ---- notices ---- */
 DB.notices=[
-  {id:'N1',title:'Mid Term Examination Schedule Released',body:'The Mid Term examinations for Classes 1–10 will commence on Monday, 7 December 2026. Date sheets have been issued to all class representatives and are available at the front office. Students must report by 8:00 AM with their admit cards.',date:'2026-12-04',audience:'All',by:'Mrs. Saima Farooq',cat:'Examination',pinned:true},
+  {id:'N1',title:'Mid Term Examination Schedule Released',body:'The Mid Term examinations for Classes 1–10 will commence on Monday, 7 December 2026. Date sheets have been issued to all class representatives and are available at the front office. Students must report by 8:00 AM with their admit cards.',date:'2026-12-04',audience:'All',by:'Umair Abid',cat:'Examination',pinned:true},
   {id:'N2',title:'December Fee Challans Due on 10th',body:'Monthly fee challans for December 2026 have been generated and sent to guardians. Payment is due by 10 December. A late fee of Rs 500 applies after the due date. Please retain the stamped receipt for your records.',date:'2026-12-03',audience:'Parents',by:'Mr. Imran Qureshi',cat:'Finance',pinned:true},
-  {id:'N3',title:'Winter Break — 21 December to 4 January',body:'The school will remain closed for winter break from 21 December 2026 to 4 January 2027. Classes resume on Monday, 5 January 2027. Administrative staff will be available on weekdays 9:00 AM – 1:00 PM.',date:'2026-12-02',audience:'All',by:'Mrs. Saima Farooq',cat:'Holiday',pinned:false},
+  {id:'N3',title:'Winter Break — 21 December to 4 January',body:'The school will remain closed for winter break from 21 December 2026 to 4 January 2027. Classes resume on Monday, 5 January 2027. Administrative staff will be available on weekdays 9:00 AM – 1:00 PM.',date:'2026-12-02',audience:'All',by:'Umair Abid',cat:'Holiday',pinned:false},
   {id:'N4',title:'Parent–Teacher Meeting — Saturday',body:'A parent–teacher meeting for Classes Playgroup to Class 5 will be held on Saturday, 13 December 2026 from 9:00 AM to 12:30 PM. First Term report cards will be distributed. Please carry your child\'s diary.',date:'2026-12-01',audience:'Parents',by:'Mrs. Farah Nadeem',cat:'Academic',pinned:false},
   {id:'N5',title:'Annual Sports Day — Thank You',body:'Thank you to all families who attended the Annual Sports Day on 25 November. Over 340 students participated across 26 events. Photographs are displayed in the main hall and on the notice board.',date:'2026-11-26',audience:'All',by:'Mr. Bilal Hashmi',cat:'Event',pinned:false},
   {id:'N6',title:'Transport Route B Timing Change',body:'From 8 December, Transport Route B (Gulshan Block 6 – Federal B Area) will depart at 6:55 AM instead of 7:05 AM owing to road construction on Shahrah-e-Pakistan. Parents on this route please note the change.',date:'2026-11-24',audience:'Parents',by:'Mr. Rashid Abbasi',cat:'Transport',pinned:false}
@@ -931,7 +936,7 @@ function ic(name,size=18,cls=''){
 const STATE = {
   page:'dashboard',
   role:'admin',
-  user:USERS[0],
+  user:null,
   modal:null,
   drawer:null,
   toasts:[],
@@ -1051,15 +1056,9 @@ function renderToasts(){
 }
 
 function loginScreen(){
-  const demo = USERS.map(u=>{
-    const ini = initials(u.name);
-    return '<button class="demo-btn" data-act="login" data-user="'+u.id+'">'
-      +'<span class="av" style="background:'+colorFor(u.name)+'">'+ini+'</span>'
-      +'<span><b>'+esc(ROLES[u.role].label)+'</b><em>'+esc(u.user)+' / '+esc(u.pass)+'</em></span></button>';
-  }).join('');
   return '<div class="login">'
     +'<div class="login-brand">'
-      +'<div class="brandmark"><div class="drop">'+ic('book',24)+'</div><div><h1>Dew Drop<br>Educational System</h1><span>Karachi &middot; Est. 2009</span></div></div>'
+      +'<div class="brandmark"><div class="logo" role="img" aria-label="Dew Drop logo"></div><div><h1>Dew Drop<br>Educational System</h1><span>Karachi &middot; Est. 2009</span></div></div>'
       +'<div class="login-copy"><h2>Every register, one <em>quiet</em> place.</h2>'
       +'<p>Admissions, attendance, fees, payroll, results and parent communication — managed together, without the paper chase.</p>'
       +'<div class="login-points">'
@@ -1071,15 +1070,14 @@ function loginScreen(){
       +'<div style="font-size:11px;color:#6f9296;letter-spacing:.04em">Prototype &middot; sample data &middot; all figures illustrative</div>'
     +'</div>'
     +'<div class="login-form-wrap"><div class="login-card">'
-      +'<div class="eyebrow">Sign in</div><h3>Welcome back</h3>'
-      +'<p class="sub">Use a demo account below, or enter credentials.</p>'
+      +'<div class="center"><div class="logo logo-lg" role="img" aria-label="Dew Drop logo"></div>'
+      +'<div class="eyebrow">Admin Login</div><h3>Welcome back</h3>'
+      +'<p class="sub">Sign in with your administrator username and password.</p></div>'
       +'<form data-act="do-login">'
-        +'<div class="field"><label>Username</label><input name="user" placeholder="admin" autocomplete="username"></div>'
-        +'<div class="field"><label>Password</label><input name="pass" type="password" placeholder="••••••••" autocomplete="current-password"></div>'
+        +'<div class="field"><label>Username</label><input name="user" placeholder="Username" autocomplete="username" required></div>'
+        +'<div class="field"><label>Password</label><input name="pass" type="password" placeholder="••••••••" autocomplete="current-password" required></div>'
         +'<button class="btn btn-primary btn-block" type="submit">Sign in '+ic('chev',15)+'</button>'
       +'</form>'
-      +'<div class="demo-label">Demo accounts</div>'
-      +'<div class="demo-grid">'+demo+'</div>'
       +'<div style="text-align:center;margin-top:20px">'
         +'<button class="btn btn-quiet btn-sm" data-act="forgot">Forgotten password?</button></div>'
     +'</div></div>'
@@ -1099,7 +1097,7 @@ function sidebar(){
     }).join('')+'</div>';
   }).join('');
   return '<aside class="side" id="sidebar">'
-    +'<div class="side-head"><div class="brandmark"><div class="drop">'+ic('book',20)+'</div>'
+    +'<div class="side-head"><div class="brandmark"><div class="logo" role="img" aria-label="Dew Drop logo"></div>'
       +'<div><h1>Dew Drop</h1><span>Educational System</span></div></div></div>'
     +'<div class="side-scroll">'+groups+'</div>'
     +'<div class="side-foot"><div class="who"><span class="av">'+initials(STATE.user.name)+'</span>'
@@ -1154,7 +1152,7 @@ document.addEventListener('click', e=>{
       STATE.user=u; STATE.role=u.role; STATE.page = (u.role==='student'||u.role==='parent')?'portal':'dashboard';
       render(); toast('Signed in as '+ROLES[u.role].label,'check'); break;
     }
-    case 'logout': STATE.user=null; STATE.page='dashboard'; render(); break;
+    case 'logout': try{sessionStorage.removeItem('dd_user')}catch(_){} STATE.user=null; STATE.page='dashboard'; render(); break;
     case 'nav': STATE.page=t.dataset.page; STATE.modal=null; STATE.drawer=null; render(); window.scrollTo(0,0); break;
     case 'close-modal': STATE.modal=null; render(); break;
     case 'close-drawer': STATE.drawer=null; render(); break;
@@ -1171,8 +1169,8 @@ document.addEventListener('submit', e=>{
   if(act==='do-login'){
     const fd=new FormData(f);
     const u=USERS.find(x=>x.user===fd.get('user') && x.pass===fd.get('pass'));
-    if(u){ STATE.user=u; STATE.role=u.role; STATE.page=(u.role==='student'||u.role==='parent')?'portal':'dashboard'; render(); toast('Welcome, '+u.name,'check'); }
-    else toast('Username or password incorrect — try a demo account.','alert');
+    if(u){ try{sessionStorage.setItem('dd_user',u.id)}catch(_){} STATE.user=u; STATE.role=u.role; STATE.page=(u.role==='student'||u.role==='parent')?'portal':'dashboard'; render(); toast('Welcome, '+u.name,'check'); }
+    else toast('Username or password incorrect.','alert');
     return;
   }
   handleSubmit(act, f, e);
@@ -2613,6 +2611,8 @@ function handleSubmit(act, form, ev){
 /* ============================================================
    BOOT
    ============================================================ */
+try{ const sid=sessionStorage.getItem('dd_user'); const su=sid&&USERS.find(x=>x.id===sid);
+  if(su){ STATE.user=su; STATE.role=su.role; STATE.page=(su.role==='student'||su.role==='parent')?'portal':'dashboard'; } }catch(_){}
 render();
 </script>
 </body>
