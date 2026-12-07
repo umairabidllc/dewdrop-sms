@@ -1145,6 +1145,11 @@ function render(){
 document.addEventListener('click', e=>{
   const t=e.target.closest('[data-act]');
   if(!t) { if(e.target.classList.contains('scrim')){STATE.modal=null;render()} return; }
+  // Form controls (dropdowns, date/text inputs) act on 'change'/'input', not click —
+  // re-rendering on click destroys the control before its picker can open.
+  if(t.matches('select,input,textarea,option')) return;
+  // Backdrops close only when the backdrop itself is clicked, not content inside the popup.
+  if(t.classList.contains('scrim') && e.target!==t) return;
   const act=t.dataset.act;
   switch(act){
     case 'login': {
@@ -1183,6 +1188,7 @@ document.addEventListener('input', e=>{
 document.addEventListener('change', e=>{
   const t=e.target.closest('[data-act]');
   if(!t) return;
+  if(t.matches('select') || (t.matches('input') && t.type==='date')){ handleAction(t.dataset.act, t, e); return; }
   handleInput(t.dataset.act, t, e, true);
 });
 /* ============================================================
